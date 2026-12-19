@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>かつさと｜揚げたて、かつ丼。</title>
+<meta name="claude:search" content="かつ丼・とんかつ店「かつさと」のホームページ試作。赤と黄色の食欲をそそる配色に料理写真を並べ、丼・定食・カレー・うどん・サイド・お子様メニューを税込価格つきのタブで切り替えて見られる。3問で今日の一品を提案する診断、看板メニュー紹介、店舗検索、よくある質問を備えた飲食店サイト。">
+<meta name="description" content="かつさと公式サイト。揚げたてのかつ丼・とんかつ定食を、毎日のごはんに。メニュー・店舗・テイクアウトのご案内。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1410; --ink2:#2a201a; --paper:#f7f0e3; --paper2:#efe4cf;
+  --gold:#e8a63a; --gold2:#f6c766; --crust:#b8681f; --red:#c7351c; --green:#3d7a3a;
+  --muted:#8a7a68; --line:rgba(27,20,16,.12);
+  --serif:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.75;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+
+/* demo notice */
+.demo{background:#fff6d6;color:#6b5000;font-size:12.5px;text-align:center;padding:7px 40px 7px 12px;position:relative;border-bottom:1px solid #ecd78c}
+.demo button{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;line-height:1;padding:4px 8px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(27,20,16,.92);backdrop-filter:blur(10px);color:var(--paper)}
+.hd{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:.08em}
+.logo .mark{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:18px;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+nav.gn{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:500}
+nav.gn a{opacity:.85;transition:.2s}
+nav.gn a:hover{opacity:1;color:var(--gold2)}
+.hd .cta{background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;transition:.2s}
+.hd .cta:hover{background:var(--gold2)}
+.burger{display:none;margin-left:auto;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08)}
+.burger span{display:block;width:18px;height:2px;background:#fff;margin:4px auto;transition:.25s}
+.drawer{display:none}
+@media(max-width:860px){
+  nav.gn,.hd .cta{display:none}
+  .burger{display:block}
+  .drawer{display:block;position:fixed;inset:64px 0 auto 0;background:var(--ink);padding:8px 4vw 24px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.25s;z-index:49}
+  .drawer.open{transform:none;opacity:1;visibility:visible}
+  .drawer a{display:block;color:var(--paper);padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08);font-weight:700}
+}
+
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 75% 40%,#3a2a1c 0%,var(--ink) 60%);color:var(--paper);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 80px,rgba(255,255,255,.015) 80px 81px);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;min-height:min(86vh,720px);padding:56px 0 72px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.2em;color:var(--gold2);font-weight:700}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(44px,7vw,88px);line-height:1.12;margin:18px 0 20px;letter-spacing:.02em}
+.hero h1 .s{display:inline-block;opacity:0;transform:translateY(24px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .s:nth-child(2){animation-delay:.18s}.hero h1 .s:nth-child(4){animation-delay:.36s}
+.hero h1 em{font-style:normal;color:var(--gold)}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p.lead{font-size:clamp(15px,1.6vw,18px);opacity:.85;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.2s}
+.btn.pri{background:var(--red);color:#fff;box-shadow:0 10px 30px -10px rgba(199,53,28,.8)}
+.btn.pri:hover{transform:translateY(-2px);background:#d9401f}
+.btn.ghost{border:1.5px solid rgba(247,240,227,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.06);border-color:var(--paper)}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:#000}
+.arrow{transition:.2s}.btn:hover .arrow{transform:translateX(4px)}
+
+.bowlbox{position:relative;aspect-ratio:1/1;max-width:520px;justify-self:center;width:100%}
+.bowlbox .glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(232,166,58,.45),transparent 65%);filter:blur(20px);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6;transform:scale(1.05)}}
+.steam path{stroke:rgba(255,255,255,.35);stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:steam 3.2s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{stroke-dashoffset:120;opacity:0}30%{opacity:1}100%{stroke-dashoffset:-120;opacity:0}}
+.badge{position:absolute;right:2%;top:8%;width:128px;height:128px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.15;transform:rotate(10deg);box-shadow:0 12px 30px -8px rgba(0,0,0,.6);animation:wob 5s ease-in-out infinite}
+.badge small{display:block;font-size:12px;font-weight:700}
+.badge b{font-size:34px;font-family:var(--serif)}
+.badge i{font-style:normal;font-size:13px}
+@keyframes wob{50%{transform:rotate(4deg) scale(1.04)}}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;min-height:auto;padding:36px 0 56px;gap:8px}
+  .bowlbox{order:-1;max-width:360px}
+  .badge{width:100px;height:100px}.badge b{font-size:26px}
+}
+
+/* status strip */
+.status{background:var(--gold);color:var(--ink)}
+.status .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;padding:12px 0;font-weight:700;font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 0 0 rgba(61,122,58,.6);animation:ping 1.8s infinite}
+.dot.off{background:#7b6a5a;animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,122,58,0)}100%{box-shadow:0 0 0 0 rgba(61,122,58,0)}}
+
+/* sections */
+section{padding:96px 0}
+.sh{text-align:center;margin-bottom:48px}
+.sh .en{font-size:12px;letter-spacing:.3em;color:var(--crust);font-weight:700}
+.sh h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.3;margin-top:8px}
+.sh p{color:var(--muted);margin-top:10px}
+@media(max-width:860px){section{padding:68px 0}.sh{margin-bottom:32px}}
+
+/* quiz */
+.quiz{background:var(--paper2)}
+.qcard{background:#fff;border-radius:28px;padding:40px;box-shadow:0 30px 60px -30px rgba(60,30,0,.25);max-width:860px;margin:auto}
+.qstep{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:.1em}
+.qq{font-family:var(--serif);font-size:clamp(22px,3vw,28px);font-weight:900;margin:6px 0 22px}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.qopt{border:2px solid var(--line);border-radius:16px;padding:18px;text-align:left;transition:.18s;background:var(--paper)}
+.qopt:hover{border-color:var(--gold);transform:translateY(-2px)}
+.qopt b{display:block;font-size:17px}
+.qopt span{font-size:13px;color:var(--muted)}
+.qres{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center}
+.qres .pic{border-radius:20px;overflow:hidden;background:var(--ink)}
+.qres h3{font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.3}
+.qres .price{font-size:26px;font-weight:900;color:var(--red);margin:4px 0 8px}
+.qres .why{color:#5b4b3b}
+.qres .btns{margin-top:18px}
+.qback{font-size:14px;color:var(--muted);text-decoration:underline;margin-top:14px}
+.pbar{height:6px;background:var(--paper2);border-radius:9px;margin-bottom:22px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.qcard{padding:26px 20px}.qres{grid-template-columns:1fr}.qres .pic{max-width:200px}}
+
+/* menu */
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
+.tab{padding:10px 22px;border-radius:999px;font-weight:700;border:1.5px solid var(--line);background:#fff;transition:.2s;font-size:15px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab:not([aria-selected=true]):hover{border-color:var(--gold)}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;scrollbar-width:none}.tab{flex:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 40px -30px rgba(60,30,0,.35);transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 30px 50px -28px rgba(60,30,0,.45)}
+.card .pic{aspect-ratio:4/3;background:linear-gradient(160deg,#3a2a1c,#1b1410);position:relative;display:grid;place-items:center}
+.card .pic svg{width:72%}
+.tag{position:absolute;left:12px;top:12px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tag.g{background:var(--gold);color:var(--ink)}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-size:18px;font-weight:900}
+.card p{font-size:13.5px;color:var(--muted);flex:1}
+.card .pr{display:flex;align-items:baseline;justify-content:space-between;margin-top:10px}
+.card .pr b{font-size:22px;font-weight:900;color:var(--red)}
+.card .pr b small{font-size:13px;color:var(--ink);margin-left:2px}
+.card .pr span{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .body{padding:12px 12px 14px}.card h3{font-size:15px}.card p{font-size:12px}.card .pr{flex-direction:column;align-items:flex-start;gap:0}.card .pr b{font-size:19px}.tag{font-size:10.5px;left:8px;top:8px}}
+.note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:26px}
+
+/* kodawari */
+.kd{background:var(--ink);color:var(--paper)}
+.kd .sh .en{color:var(--gold2)}.kd .sh p{color:rgba(247,240,227,.6)}
+.kds{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kdi{border:1px solid rgba(247,240,227,.12);border-radius:22px;padding:32px 28px;position:relative;overflow:hidden}
+.kdi .no{font-family:var(--serif);font-size:72px;font-weight:900;color:rgba(232,166,58,.18);position:absolute;right:16px;top:-6px;line-height:1}
+.kdi h3{font-family:var(--serif);font-size:22px;font-weight:900;margin:14px 0 10px;color:var(--gold2)}
+.kdi p{font-size:14.5px;opacity:.8}
+.kdi .ic{width:52px;height:52px;border-radius:14px;background:rgba(232,166,58,.12);display:grid;place-items:center}
+@media(max-width:860px){.kds{grid-template-columns:1fr}}
+
+/* takeout */
+.to{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:18px;padding:20px 22px;box-shadow:0 1px 0 var(--line)}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.step b{display:block;font-size:17px}
+.step span{font-size:14px;color:var(--muted)}
+.tobox{background:linear-gradient(150deg,var(--red),#8f2412);color:#fff;border-radius:28px;padding:40px;position:relative;overflow:hidden}
+.tobox h3{font-family:var(--serif);font-size:clamp(26px,3.4vw,36px);font-weight:900;line-height:1.35}
+.tobox p{opacity:.9;margin:12px 0 22px}
+.tobox .btn{background:#fff;color:var(--red)}
+.tobox svg.bg{position:absolute;right:-40px;bottom:-40px;width:220px;opacity:.15}
+@media(max-width:860px){.to{grid-template-columns:1fr;gap:28px}.tobox{padding:30px 24px}}
+
+/* shops */
+.shops{background:var(--paper2)}
+.search{display:flex;gap:10px;max-width:560px;margin:0 auto 18px}
+.search input{flex:1;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);font:inherit;background:#fff}
+.search input:focus{outline:none;border-color:var(--gold)}
+.areas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.area{padding:7px 16px;border-radius:999px;font-size:14px;font-weight:700;background:#fff;border:1.5px solid transparent}
+.area[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.shop{background:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.shop .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shop h3{font-size:18px;font-weight:900}
+.open{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e5f1e3;color:var(--green);white-space:nowrap}
+.open.off{background:#eee5da;color:#7b6a5a}
+.shop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13.5px}
+.shop dt{color:var(--muted)}
+.shop .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.shop .acts a{text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:14px;border:1.5px solid var(--line);transition:.2s}
+.shop .acts a.call{background:var(--red);color:#fff;border-color:var(--red)}
+.shop .acts a:hover{transform:translateY(-1px)}
+.feats{display:flex;gap:6px;flex-wrap:wrap}
+.feats span{font-size:11.5px;background:var(--paper);padding:2px 8px;border-radius:6px;color:#6b5a48}
+.empty{text-align:center;color:var(--muted);padding:30px}
+
+/* faq */
+.faq{max-width:780px;margin:auto}
+.faq details{background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:0 1px 0 var(--line)}
+.faq summary{list-style:none;padding:20px 56px 20px 22px;font-weight:700;cursor:pointer;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";color:var(--red);font-family:var(--serif);font-weight:900;margin-right:12px}
+.faq summary::after{content:"";position:absolute;right:24px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:.25s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq .a{padding:0 22px 20px 50px;color:#5b4b3b;font-size:14.5px}
+
+/* news */
+.news{max-width:780px;margin:auto;border-top:1px solid var(--line)}
+.news a{display:grid;grid-template-columns:110px 90px 1fr;gap:12px;padding:18px 6px;border-bottom:1px solid var(--line);align-items:center;transition:.2s}
+.news a:hover{background:rgba(232,166,58,.08)}
+.news time{color:var(--muted);font-size:14px}
+.news .c{font-size:12px;font-weight:700;text-align:center;border:1px solid var(--ink);border-radius:999px;padding:1px 0}
+@media(max-width:600px){.news a{grid-template-columns:auto auto;}.news a span:last-child{grid-column:1/-1}}
+
+/* final cta */
+.final{background:radial-gradient(800px 400px at 50% 0,#3a2a1c,var(--ink));color:var(--paper);text-align:center}
+.final h2{font-family:var(--serif);font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.3}
+.final p{opacity:.75;margin-top:12px}
+.final .btns{justify-content:center}
+
+footer{background:#0f0b08;color:rgba(247,240,227,.6);font-size:13px;padding:48px 0 110px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer .logo{color:var(--paper)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer nav a:hover{color:var(--gold2)}
+.sns{display:flex;gap:10px;margin-top:14px}
+.sns a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(247,240,227,.2);display:grid;place-items:center;font-size:12px;font-weight:700}
+.sns a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* mobile action bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:repeat(3,1fr);background:rgba(27,20,16,.96);backdrop-filter:blur(8px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px;transform:translateY(110%);transition:.3s}
+.mbar.show{transform:none}
+.mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--paper);font-size:11.5px;font-weight:700;padding:8px 4px;border-radius:12px}
+.mbar a.hot{background:var(--red)}
+.mbar svg{width:22px;height:22px}
+@media(max-width:860px){.mbar{display:grid}footer{padding-bottom:120px}}
+@media(min-width:861px){footer{padding-bottom:48px}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.hero h1 .s{opacity:1;transform:none}}
+/* photo additions */
+.heroimg{position:relative;width:88%;margin:6% auto 0;aspect-ratio:1/1;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 10px rgba(232,166,58,.15);animation:float 6s ease-in-out infinite}
+.heroimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+@keyframes float{50%{transform:translateY(-8px)}}
+.badge small{font-size:10.5px;padding:0 10px}
+.badge b{font-size:30px}
+.badge i{font-size:11px}
+.card .pic{aspect-ratio:4/3;background:#2a201a;overflow:hidden}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .pic img{transform:scale(1.06)}
+.card .pic.ilbg{background:#efe2bf}
+.card .pic img.il{object-fit:contain;padding:12%}
+.noimg{color:rgba(247,240,227,.5);font-size:13px;display:grid;place-items:center;height:100%}
+.tag{z-index:1}
+.opts{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.opts span{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--paper);color:#6b5a48;font-weight:700}
+.card .pr span{white-space:nowrap}
+.subtabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:-18px 0 28px}
+.sub{font-size:13.5px;font-weight:700;padding:6px 14px;border-radius:999px;color:#6b5a48}
+.sub[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.sub:not([aria-pressed=true]):hover{background:var(--paper2)}
+.qres .pic{aspect-ratio:1/1}
+.qres .pic img{width:100%;height:100%;object-fit:cover}
+.qres .price small{font-size:14px;color:var(--muted);font-weight:500}
+.kimg{border-radius:16px;overflow:hidden;aspect-ratio:16/10;margin-bottom:4px}
+.kimg img{width:100%;height:100%;object-fit:cover}
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scene{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 20px 40px -30px rgba(60,30,0,.35);transition:.25s;display:flex;flex-direction:column}
+.scene:hover{transform:translateY(-4px)}
+.scene img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.scene>div{padding:20px 22px 24px}
+.scene h3{font-family:var(--serif);font-size:22px;font-weight:900;margin:8px 0 6px}
+.scene p{font-size:14px;color:#5b4b3b}
+.when{display:inline-block;font-size:12px;font-weight:700;padding:3px 12px;border-radius:999px;color:#fff}
+.when.lunch{background:#b9a92a}.when.dinner{background:#4a6b9a}.when.kids{background:#5f9a3f}
+@media(max-width:860px){.scenes{grid-template-columns:1fr}}
+@media(max-width:600px){.opts span{font-size:10px;padding:1px 6px}.card .pr span{font-size:10.5px}.subtabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.sub{flex:none}}
+
+/* ===== appetite theme ===== */
+:root{--red:#d7261b;--red2:#a3140c;--yel:#ffc928;--org:#ff7a1a;--paper:#fff6e6;--paper2:#ffe9c7}
+body{background:var(--paper)}
+header{background:rgba(140,16,8,.94)}
+.hd .cta{background:var(--yel);color:#3a1400}
+.logo .mark{background:var(--yel);color:var(--red2);box-shadow:none;font-weight:900}
+.hero{background:radial-gradient(900px 620px at 72% 48%,#ffb13b 0%,#ff6a1a 30%,#d7261b 62%,#7e0f08 100%)}
+.hero::after{background:repeating-conic-gradient(from 0deg at 72% 48%,rgba(255,240,180,.09) 0 5deg,transparent 5deg 12deg);animation:spin 80s linear infinite;inset:-50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1{text-shadow:0 6px 0 rgba(110,10,5,.35)}
+.hero h1 em{color:var(--yel)}
+.eyebrow{color:#ffe9a8}
+.hero p.lead{opacity:.95}
+.hero .btn.pri{background:var(--yel);color:#3a1400;box-shadow:0 10px 0 #c98f00,0 18px 30px -10px rgba(0,0,0,.5)}
+.hero .btn.pri:hover{transform:translateY(2px);box-shadow:0 8px 0 #c98f00}
+.hero .btn.ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.bowlbox .glow{background:radial-gradient(circle,rgba(255,220,120,.8),transparent 65%)}
+.heroimg{box-shadow:0 40px 80px -30px rgba(60,0,0,.9),0 0 0 10px rgba(255,201,40,.55),0 0 0 22px rgba(255,255,255,.12)}
+.heroimg img{transform:scale(1.08)}
+.badge{background:var(--yel);color:var(--red2);border:4px dashed rgba(163,20,12,.35)}
+.stamp{position:absolute;left:4%;bottom:12%;writing-mode:vertical-rl;background:#fff;color:var(--red);font-family:var(--serif);font-weight:900;font-size:34px;padding:14px 8px;border:4px double var(--red);transform:rotate(-8deg);box-shadow:0 10px 24px -8px rgba(0,0,0,.5);letter-spacing:.1em}
+@media(max-width:860px){.stamp{font-size:24px;padding:10px 6px}}
+.status{background:var(--yel)}
+.marquee{background:var(--red);color:var(--yel);overflow:hidden;white-space:nowrap;font-family:var(--serif);font-weight:900;font-size:22px;padding:12px 0;border-top:3px solid var(--red2);border-bottom:3px solid var(--red2)}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+.marquee span{margin:0 22px}.marquee span::after{content:"●";color:#fff;font-size:10px;margin-left:44px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sh .en{color:var(--red)}
+.sh h2{color:#2a0d05}
+.sig{background:linear-gradient(#fff6e6,#ffe9c7)}
+.sigs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sigc{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 26px 50px -30px rgba(140,30,0,.6);transition:.25s}
+.sigc:hover{transform:translateY(-6px) rotate(-.4deg)}
+.sp{position:relative;aspect-ratio:1/1;overflow:hidden}
+.sp img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sigc:hover .sp img{transform:scale(1.07)}
+.rib{position:absolute;left:14px;top:14px;background:var(--red);color:#fff;font-weight:900;font-size:14px;padding:6px 14px;border-radius:6px;box-shadow:0 6px 14px -4px rgba(0,0,0,.4)}
+.pz{position:absolute;right:14px;bottom:14px;width:92px;height:92px;border-radius:50%;background:var(--yel);color:var(--red2);display:grid;place-items:center;font-weight:900;font-size:26px;line-height:1;transform:rotate(-10deg);box-shadow:0 8px 18px -6px rgba(0,0,0,.5);border:3px dashed rgba(163,20,12,.35)}
+.pz small{font-size:12px}
+.sb{padding:20px 24px 26px}.sb h3{font-family:var(--serif);font-size:26px;font-weight:900;color:#2a0d05}.sb p{font-size:14px;color:#6b4a30;margin-top:4px}
+@media(max-width:860px){.sigs{grid-template-columns:1fr}.sp{aspect-ratio:4/3}}
+.quiz{background:var(--paper2)}
+.qopt:hover{border-color:var(--org)}
+.pbar i{background:linear-gradient(90deg,var(--org),var(--red))}
+.qres .price{color:var(--red)}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 8px 18px -8px rgba(215,38,27,.8)}
+.sub[aria-pressed=true]{background:var(--yel)}
+.card{border-radius:20px}
+.card .pic{position:relative}
+.pp{position:absolute;right:10px;bottom:10px;background:var(--red);color:#fff;font-weight:900;font-size:20px;padding:4px 12px;border-radius:999px;box-shadow:0 6px 14px -4px rgba(0,0,0,.5);z-index:1}
+.pp small{font-size:11px;margin-left:1px}
+.tag{background:var(--red)}
+.tag.g{background:var(--yel);color:var(--red2)}
+.card .pr{margin-top:6px}
+.card .pr span{font-size:12px}
+.kd{background:radial-gradient(900px 500px at 50% 0,#7e1a0c,#2a0d05)}
+.kd .sh h2{color:#fff}
+.kdi{border-color:rgba(255,201,40,.2);background:rgba(255,255,255,.03)}
+.kdi h3{color:var(--yel)}
+.final{background:radial-gradient(800px 420px at 50% 0,#ff7a1a,#d7261b 55%,#7e0f08)}
+.final h2{color:#fff}
+.final .btn.pri{background:var(--yel);color:#3a1400}
+.shops{background:var(--paper2)}
+.mbar a.hot{background:var(--red)}
+@media(max-width:600px){.pp{font-size:15px;padding:3px 9px;right:6px;bottom:6px}}
+</style>
+</head>
+<body>
+
+<div class="demo" id="demo">【確認用】メニュー・価格は店内タブレット（2026年12月時点）から反映済み。店舗住所・電話・閉店時間はまだ仮です。<button aria-label="閉じる" onclick="this.parentNode.remove()">×</button></div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#top" class="logo"><span class="mark">か</span>かつさと</a>
+    <nav class="gn">
+      <a href="#menu">メニュー</a><a href="#kodawari">こだわり</a><a href="#scene">ランチ・ディナー</a><a href="#shops">店舗</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a href="#shops" class="cta">近くのお店を探す</a>
+    <button class="burger" aria-label="メニューを開く" id="burger"><span></span><span></span><span></span></button>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#signature">名物メニュー</a><a href="#quiz">今日のおすすめ診断</a><a href="#menu">メニュー</a><a href="#kodawari">こだわり</a><a href="#scene">ランチ・ディナー・お子様</a><a href="#shops">店舗を探す</a><a href="#faq">よくある質問</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">かつ丼のかつさと</span>
+      <h1><span class="s">サクッ。</span><br><span class="s"><em>じゅわっ</em>。</span><br><span class="s">とろっ。</span></h1>
+      <p class="lead">かえしを使った出汁が決め手の、名物かつ丼。<br>八丁味噌の名古屋流・味噌かつに、熟成ロースのとんかつまで。<br>今日のごはん、かつさとにしませんか。</p>
+      <div class="btns">
+        <a href="#signature" class="btn pri">名物を見る <span class="arrow">→</span></a>
+        <a href="#quiz" class="btn ghost">3タップで今日の一品診断</a>
+      </div>
+    </div>
+    <div class="bowlbox">
+      <div class="glow"></div>
+      <div class="heroimg"><img src="img/katsudon-clean.jpg" alt="名物かつ丼" fetchpriority="high"></div>
+      <div class="stamp">名物</div>
+      <div class="badge"><div><small>かつ丼</small><b>780</b><i>円</i><small>税込</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="status"><div class="wrap" id="status"></div></div>
+
+<div class="marquee" aria-hidden="true"><div><span>揚げたて</span><span>かつ丼</span><span>八丁味噌</span><span>熟成ロース</span><span>とん汁</span><span>こだわりの出汁</span><span>揚げたて</span><span>かつ丼</span><span>八丁味噌</span><span>熟成ロース</span><span>とん汁</span><span>こだわりの出汁</span></div></div>
+
+<section class="sig" id="signature">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">SIGNATURE</div><h2>まずは、この3つ。</h2><p>はじめての方に食べてほしい、かつさとの看板メニュー。</p></div>
+    <div class="sigs">
+      <a href="#menu" class="sigc reveal" data-go="丼"><div class="sp"><img src="img/katsudon-clean.jpg" alt="かつ丼" loading="lazy"><span class="rib">名物</span><span class="pz">780<small>円</small></span></div><div class="sb"><h3>かつ丼</h3><p>かえしを使った出汁が決め手。とろっと玉子でとじた、かつさとの原点。</p></div></a>
+      <a href="#menu" class="sigc reveal" data-go="丼"><div class="sp"><img src="img/miso-clean.jpg" alt="味噌かつ丼" loading="lazy"><span class="rib">名古屋流</span><span class="pz">780<small>円</small></span></div><div class="sb"><h3>味噌かつ丼</h3><p>八丁味噌使用。甘辛濃い味噌だれが、サクサクのかつにたっぷり。</p></div></a>
+      <a href="#menu" class="sigc reveal" data-go="定食"><div class="sp"><img src="img/combi-rosu.jpg" alt="コンビロースかつ定食" loading="lazy"><span class="rib">定番</span><span class="pz">1,080<small>円</small></span></div><div class="sb"><h3>コンビロースかつ定食</h3><p>ロースかつ × から揚げ！ どっちも食べたい欲ばりさんに。</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">TODAY'S PICK</div><h2>迷ったら、3タップで決まる。</h2><p>今の気分に答えるだけで、ぴったりの一品をご提案します。</p></div>
+    <div class="qcard reveal" id="qcard"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">MENU</div><h2>きょうは、どれにする？</h2></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="subtabs" id="subtabs"></div>
+    <div class="grid" id="menuGrid"></div>
+    <p class="note">※価格は税込表記（カッコ内は税抜）。店舗により価格・取扱メニューが異なる場合があります。</p>
+  </div>
+</section>
+
+<section class="kd" id="kodawari">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">OUR CRAFT</div><h2>おいしさには、理由がある。</h2><p>毎日食べても、また食べたくなる一品のために。</p></div>
+    <div class="kds">
+      <div class="kdi reveal"><span class="no">01</span><div class="kimg"><img src="img/katsudon-clean.jpg" alt="かつ丼" loading="lazy"></div><h3>かえしを使った出汁</h3><p>名物かつ丼の決め手は、かえしを使った出汁。かつと玉子に、甘辛い旨みがじゅわっとしみこみます。</p></div>
+      <div class="kdi reveal"><span class="no">02</span><div class="kimg"><img src="img/miso-clean.jpg" alt="味噌かつ丼" loading="lazy"></div><h3>八丁味噌の名古屋流</h3><p>味噌かつには八丁味噌を使用。甘辛く濃い味噌味がかつに絡んで、ごはんがどんどん進みます。</p></div>
+      <div class="kdi reveal"><span class="no">03</span><div class="kimg"><img src="img/rosu-l.jpg" alt="熟成ロースかつ定食" loading="lazy"></div><h3>熟成ロースかつ</h3><p>定食のロースかつは「熟成」ロース。サクッと揚がった衣の中から、やわらかくジューシーなお肉。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="scene">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">SCENE</div><h2>お昼も、夜も、家族でも。</h2></div>
+    <div class="scenes">
+      <a href="#menu" class="scene reveal" data-go="丼"><img src="img/half-katsudon.jpg" alt="" loading="lazy"><div><span class="when lunch">ランチ 11:00〜16:30</span><h3>サクッと、お昼ごはん</h3><p>ハーフ丼やうどんで手早く。がっつりなら1.5倍盛りのジャンボ丼も。</p></div></a>
+      <a href="#menu" class="scene reveal" data-go="定食"><img src="img/combi-rosu.jpg" alt="" loading="lazy"><div><span class="when dinner">ディナー 16:30〜</span><h3>ゆっくり、晩ごはん</h3><p>ロースかつ×から揚げの「コンビ」定食や、あつあつのかつ鍋定食で今日のご褒美を。</p></div></a>
+      <a href="#menu" class="scene reveal" data-go="お子様"><img src="img/kids-curry.jpg" alt="" loading="lazy"><div><span class="when kids">小学生以下限定</span><h3>お子さまも、うれしい</h3><p>おもちゃ付きのおこさまプレートに、おこさまカレー・おこさまうどんも。</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="shops" id="shops">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">SHOPS</div><h2>いちばん近い、かつさとへ。</h2></div>
+    <div class="search"><input id="q" type="search" placeholder="店名・地名で検索" aria-label="店舗検索"></div>
+    <div class="areas" id="areas"></div>
+    <div class="shopgrid" id="shopGrid"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">FAQ</div><h2>よくあるご質問</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh reveal"><div class="en">NEWS</div><h2>お知らせ</h2></div>
+    <div class="news" id="news"></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="reveal">お腹、すいてきました？</h2>
+    <p class="reveal">揚げたての音を聞きに、ぜひお店へ。</p>
+    <div class="btns reveal"><a href="#shops" class="btn pri">お店を探す <span class="arrow">→</span></a><a href="#menu" class="btn ghost">メニューを見る</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="#top" class="logo"><span class="mark">か</span>かつさと</a>
+      <div class="sns" id="sns"></div>
+    </div>
+    <nav><a href="#menu">メニュー</a><a href="#kodawari">こだわり</a><a href="#scene">ランチ・ディナー</a><a href="#shops">店舗一覧</a><a href="#faq">よくある質問</a></nav>
+    <div style="width:100%">© かつさと</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a href="#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>メニュー</a>
+  <a href="#shops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>お店を探す</a>
+  <a href="#quiz" class="hot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>今日の診断</a>
+</div>
+
+<script>
+/* =========================================================
+   ★ ここを編集すれば、サイト全体の内容が変わります ★
+   メニュー・価格：店内タブレット（2026/12/19撮影）より
+   tax = 税込 / ex = 税抜 / img = img/フォルダの写真
+   ========================================================= */
+const CONFIG = {
+  hours: { open:"11:00", lunchEnd:"16:30", close:"22:00" /* ←閉店時間は仮 */, closed:"" },
+  sns: { line:"", instagram:"", x:"" },
+  donOptions: ["+キャベツ","+とん汁","+大とん汁","+小かけうどん"],
+  menu: {
+    "丼": [
+      { sub:"丼", name:"かつ丼", ex:709, tax:780, img:"katsudon", tag:"かつさと名物", desc:"かえしを使った出汁が決め手！", opt:true },
+      { sub:"丼", name:"味噌かつ丼", ex:709, tax:780, img:"miso-katsudon", tag:"八丁味噌使用", desc:"甘辛濃い味噌味が名古屋流！", opt:true },
+      { sub:"丼", name:"ソースかつ丼", ex:709, tax:780, img:"sauce-katsudon", opt:true },
+      { sub:"丼", name:"チキンかつ丼", ex:709, tax:780, img:"chicken-katsudon", opt:true },
+      { sub:"丼", name:"でらかつ丼", ex:900, tax:990, img:"dera-katsudon", desc:"から揚げ2個のせ", opt:true },
+      { sub:"丼", name:"でらチキンかつ丼", ex:900, tax:990, img:"dera-chicken", opt:true },
+      { sub:"丼", name:"ねぎマヨソースかつ丼", ex:800, tax:880, img:"negimayo", opt:true },
+      { sub:"丼", name:"キムチかつ丼", ex:809, tax:890, img:"kimchi-katsudon", opt:true },
+      { sub:"丼", name:"ひれかつ丼（2個）", ex:718, tax:790, img:"hire-don2", opt:true },
+      { sub:"丼", name:"ひれかつ丼（3個）", ex:909, tax:1000, img:"hire-don3", opt:true },
+      { sub:"丼", name:"海老フライ丼（2本）", ex:718, tax:790, img:"ebifry-don2", opt:true },
+      { sub:"丼", name:"海老フライ丼（3本）", ex:909, tax:1000, img:"ebifry-don3", opt:true },
+      { sub:"丼", name:"スタミナ豚丼", ex:727, tax:800, img:"stamina-don", tag:"スタミナ", desc:"にんにく醤油が決めて！", opt:true },
+      { sub:"丼", name:"生姜焼き丼", ex:727, tax:800, img:"shoga-don", opt:true },
+      { sub:"丼", name:"親子丼", ex:654, tax:720, img:"oyako", opt:true },
+      { sub:"丼", name:"たまご丼", ex:536, tax:590, img:"tamago-don", opt:true },
+      { sub:"ハーフ丼", name:"ハーフかつ丼", ex:527, tax:580, img:"half-katsudon", tag:"ハーフ", opt:true },
+      { sub:"ハーフ丼", name:"ハーフ味噌かつ丼", ex:527, tax:580, img:"half-miso", tag:"ハーフ", desc:"八丁味噌使用", opt:true },
+      { sub:"ハーフ丼", name:"ハーフソースかつ丼", ex:527, tax:580, img:"half-sauce", tag:"ハーフ", opt:true },
+      { sub:"ハーフ丼", name:"ハーフひれかつ丼", ex:527, tax:580, img:"half-hire", tag:"ハーフ", opt:true },
+      { sub:"ハーフ丼", name:"ハーフ生姜焼き丼", ex:527, tax:580, img:"half-shoga", tag:"ハーフ", opt:true },
+      { sub:"ハーフ丼", name:"ハーフスタミナ豚丼", ex:527, tax:580, img:"half-stamina", tag:"ハーフ", opt:true },
+      { sub:"ジャンボ", name:"ジャンボかつ丼", ex:1072, tax:1180, img:"jumbo-katsudon", tag:"1.5倍盛り", opt:true },
+      { sub:"ジャンボ", name:"ジャンボ味噌かつ丼", ex:1072, tax:1180, img:"jumbo-miso", tag:"1.5倍盛り", desc:"八丁味噌使用", opt:true },
+      { sub:"ジャンボ", name:"ジャンボソースかつ丼", ex:1072, tax:1180, img:"jumbo-sauce", tag:"1.5倍盛り", opt:true },
+      { sub:"ジャンボ", name:"海老かつ丼", ex:1209, tax:1330, img:"ebikatsudon", tag:"1.5倍盛り", opt:true },
+    ],
+    "定食": [
+      { sub:"とんかつ", name:"熟成ロースかつ定食（大）", ex:1000, tax:1100, img:"rosu-l", tag:"熟成" },
+      { sub:"とんかつ", name:"熟成ロースかつ定食（小）", ex:836, tax:920, img:"rosu-s", tag:"熟成" },
+      { sub:"とんかつ", name:"ダブルロースかつ定食", ex:1163, tax:1280, img:"rosu-w" },
+      { sub:"とんかつ", name:"コンビロースかつ定食", ex:981, tax:1080, img:"combi-rosu", tag:"かつさと定番", desc:"ロースかつ × から揚げ！" },
+      { sub:"とんかつ", name:"ひれかつ定食（2個）", ex:800, tax:880, img:"hire2" },
+      { sub:"とんかつ", name:"ひれかつ定食（3個）", ex:1000, tax:1100, img:"hire3", desc:"やわらか〜いひれかつ！" },
+      { sub:"とんかつ", name:"ひれかつ定食（4個）", ex:1163, tax:1280, img:"hire4" },
+      { sub:"とんかつ", name:"ねぎおろしかつ定食（大）", ex:1118, tax:1230, img:"negioroshi-l" },
+      { sub:"とんかつ", name:"ねぎおろしかつ定食（小）", ex:954, tax:1050, img:"negioroshi-s" },
+      { sub:"とんかつ", name:"かつ鍋定食", ex:1000, tax:1100, img:"katsunabe", desc:"あつあつ、とろ〜り" },
+      { sub:"チキン・から揚げ", name:"コンビチキンかつ定食", ex:981, tax:1080, img:"combi-chicken" },
+      { sub:"チキン・から揚げ", name:"チキンかつ定食", ex:818, tax:900, img:"chickenkatsu" },
+      { sub:"チキン・から揚げ", name:"から揚げ定食", ex:854, tax:940, img:"karaage-t" },
+      { sub:"海鮮フライ", name:"海鮮フライ定食", ex:936, tax:1030, img:"kaisen" },
+      { sub:"海鮮フライ", name:"海老ひれかつ定食", ex:1163, tax:1280, img:"ebihire" },
+      { sub:"海鮮フライ", name:"アジフライ定食", ex:891, tax:980, img:"aji" },
+      { sub:"焼き・テキ", name:"スタミナ焼き定食", ex:1000, tax:1100, img:"stamina", tag:"スタミナ" },
+      { sub:"焼き・テキ", name:"生姜焼き定食", ex:1000, tax:1100, img:"shogayaki" },
+      { sub:"焼き・テキ", name:"豚テキ定食", ex:1072, tax:1180, img:"butateki" },
+      { sub:"焼き・テキ", name:"鶏テキ定食", ex:954, tax:1050, img:"toriteki" },
+      { sub:"焼き・テキ", name:"W豚テキ定食", ex:1618, tax:1780, img:"w-butateki", desc:"ジューシーな豚ロース2枚" },
+      { sub:"焼き・テキ", name:"W鶏テキ定食", ex:1427, tax:1570, img:"w-toriteki", desc:"ジューシーな鶏肉2枚" },
+    ],
+    "カレー": [
+      { name:"かつカレー", ex:891, tax:980, img:"katsucurry", desc:"かつに合うこだわりの特製カレー！" },
+      { name:"チキンかつカレー", ex:891, tax:980, img:"chickencurry" },
+      { name:"ひれかつカレー", ex:1000, tax:1100, img:"hirecurry" },
+      { name:"カレーライス", ex:591, tax:650, img:"curryrice" },
+    ],
+    "うどん": [
+      { name:"かけうどん", ex:491, tax:540, img:"kake", desc:"こだわりの出汁が決め手、老舗の味。ツルっと喉越しが良いうどん！" },
+      { name:"たぬきうどん", ex:518, tax:570, img:"tanuki" },
+      { name:"玉子とじうどん", ex:545, tax:600, img:"tamagotoji" },
+      { name:"きつねうどん", ex:545, tax:600, img:"kitsune" },
+      { name:"肉うどん", ex:572, tax:630, img:"nikuudon" },
+      { name:"とん汁うどん", ex:591, tax:650, img:"tonjiru-udon" },
+      { name:"カレーうどん", ex:618, tax:680, img:"curry-udon" },
+      { name:"かつカレーうどん", ex:818, tax:900, img:"katsucurry-udon" },
+    ],
+    "サイド": [
+      { name:"小とん汁", ex:136, tax:150, img:"tonjiru-s" },
+      { name:"大とん汁", ex:227, tax:250, img:"tonjiru-l" },
+      { name:"もつ煮込み", ex:572, tax:630, img:"motsu" },
+      { name:"海老フライ1本", ex:209, tax:230, img:"ebi1", illust:true },
+      { name:"から揚げ1個", ex:118, tax:130, img:"karaage1", illust:true },
+      { name:"から揚げ3個", ex:336, tax:370, img:"karaage3", illust:true },
+      { name:"コロッケ1個", ex:136, tax:150, img:"korokke", illust:true },
+      { name:"枝豆", ex:254, tax:280, img:"edamame" },
+      { name:"キムチ", ex:136, tax:150, img:"kimchi" },
+      { name:"キャベツ", ex:118, tax:130, img:"cabbage" },
+      { name:"ライス（並）", ex:254, tax:280, img:"rice" },
+      { name:"ねぎおろしポン酢だれ", ex:136, tax:150, img:"ponzu", illust:true },
+      { name:"八丁味噌だれ", ex:109, tax:120, img:"hatcho", illust:true },
+      { name:"マヨネーズ", ex:72, tax:80, img:"mayo", illust:true },
+    ],
+    "お子様": [
+      { name:"おこさまプレート", ex:600, tax:660, img:"", tag:"おもちゃ付き", desc:"小学生以下のお子様限定" },
+      { name:"おこさまカレー", ex:409, tax:450, img:"kids-curry", desc:"小学生以下のお子様限定" },
+      { name:"おこさまうどん", ex:309, tax:340, img:"kids-udon", desc:"小学生以下のお子様限定" },
+    ],
+  },
+  shops: [ // ★仮データ：実店舗に差し替えてください
+    { name:"かつさと ○○店", area:"○○県", addr:"○○県○○市○○町1-2-3", tel:"0000-00-0000", hours:"11:00〜22:00", feats:["駐車場あり","カウンター席","タブレット注文"] },
+  ],
+  faq: [
+    ["ごはんの量は選べますか？","丼は通常サイズのほか、ハーフ丼と、1.5倍盛りのジャンボ丼をご用意しています。"],
+    ["丼にとん汁やうどんを付けられますか？","はい。丼には「+キャベツ」「+とん汁」「+大とん汁」「+小かけうどん」を追加できます。"],
+    ["子ども連れでも大丈夫ですか？","もちろんです。小学生以下のお子様限定で、おもちゃ付きの「おこさまプレート」や、おこさまカレー・おこさまうどんをご用意しています。"],
+    ["ランチとディナーで時間は分かれていますか？","ランチは11:00〜16:30、ディナーは16:30〜です。期間限定メニューも登場します。"],
+    ["注文方法は？","各席のタブレットからご注文いただけます。わからないことはお気軽にスタッフへお声がけください。"],
+  ],
+  news: [
+    ["2026.12.19","お知らせ","ホームページをリニューアルしました"],
+  ],
+};
+
+/* ---------- open status ---------- */
+const toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+function isOpen(range){const [a,b]=(range||`${CONFIG.hours.open}〜${CONFIG.hours.close}`).split("〜").map(toMin);const n=nowMin();return n>=a&&n<b}
+(function(){
+  const h=CONFIG.hours,open=isOpen(),n=nowMin();
+  let msg;
+  if(open) msg = n<toMin(h.lunchEnd)?`ただいまランチタイム（〜${h.lunchEnd}）`:`ただいまディナータイム`;
+  else msg = n<toMin(h.open)?`本日は ${h.open} から営業します`:`明日 ${h.open} からお待ちしています`;
+  document.getElementById("status").innerHTML=`<span><span class="dot ${open?"":"off"}"></span>${open?"ただいま営業中":"ただいま準備中"}</span><span>${msg}</span><span>ランチ ${h.open}〜${h.lunchEnd}／ディナー ${h.lunchEnd}〜</span>`;
+})();
+
+/* ---------- menu ---------- */
+const yen=p=>p.toLocaleString("ja-JP");
+const pic=i=>i.img?`<img src="img/${i.img}.jpg" alt="${i.name}" loading="lazy" class="${i.illust?"il":""}">`:`<div class="noimg">写真準備中</div>`;
+const tagHTML=i=>i.tag?`<span class="tag ${/熟成|定番|名物|八丁/.test(i.tag)?"g":""}">${i.tag}</span>`:"";
+const tabsEl=document.getElementById("tabs"),subEl=document.getElementById("subtabs"),gridEl=document.getElementById("menuGrid");
+const cats=Object.keys(CONFIG.menu);let curCat=cats[0],curSub="すべて";
+function renderMenu(){
+  [...tabsEl.children].forEach(t=>t.setAttribute("aria-selected",t.dataset.c===curCat));
+  const items=CONFIG.menu[curCat];const subs=[...new Set(items.map(i=>i.sub).filter(Boolean))];
+  subEl.innerHTML=subs.length>1?["すべて",...subs].map(s=>`<button class="sub" aria-pressed="${s===curSub}" data-s="${s}">${s}</button>`).join(""):"";
+  const list=items.filter(i=>curSub==="すべて"||i.sub===curSub);
+  gridEl.innerHTML=list.map(i=>`<article class="card fade"><div class="pic ${i.illust?"ilbg":""}">${tagHTML(i)}${pic(i)}<span class="pp">${yen(i.tax)}<small>円</small></span></div><div class="body"><h3>${i.name}</h3>${i.desc?`<p>${i.desc}</p>`:`<p></p>`}${i.opt?`<div class="opts">${CONFIG.donOptions.map(o=>`<span>${o}</span>`).join("")}</div>`:""}<div class="pr"><span>税込${yen(i.tax)}円（税抜${yen(i.ex)}円）</span></div></div></article>`).join("");
+}
+tabsEl.innerHTML=cats.map(c=>`<button class="tab" role="tab" data-c="${c}">${c}</button>`).join("");
+tabsEl.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){curCat=b.dataset.c;curSub="すべて";renderMenu()}});
+subEl.addEventListener("click",e=>{const b=e.target.closest(".sub");if(b){curSub=b.dataset.s;renderMenu()}});
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",()=>{curCat=a.dataset.go;curSub="すべて";renderMenu()}));
+renderMenu();
+
+/* ---------- quiz (branching) ---------- */
+const all=Object.values(CONFIG.menu).flat();const find=n=>all.find(i=>i.name===n);
+const Q=[
+  {q:"今、お腹の空き具合は？",opts:[["ペコペコ！","がっつり食べたい","big"],["ほどよく","いつもくらい","mid"],["ちょっとだけ","軽めがいい","small"]]},
+  {q:"今日の気分は？",opts:[["王道でいきたい","やっぱりとんかつ","classic"],["濃いめの味","ガツンとパンチ","rich"],["あっさり・やわらか","やさしい味","light"]]},
+  {q:"ごはん派？ 麺派？",opts:[["ごはん","丼・定食で","rice"],["カレー","スパイスの気分","curry"],["うどん","ツルっといきたい","udon"]]},
+];
+const PICK={
+  rice:{ big:{classic:"でらかつ丼",rich:"ジャンボ味噌かつ丼",light:"ひれかつ定食（4個）"},
+         mid:{classic:"かつ丼",rich:"味噌かつ丼",light:"ひれかつ丼（2個）"},
+         small:{classic:"ハーフかつ丼",rich:"ハーフ味噌かつ丼",light:"ハーフひれかつ丼"} },
+  curry:{ big:{classic:"かつカレー",rich:"かつカレー",light:"ひれかつカレー"},
+          mid:{classic:"かつカレー",rich:"チキンかつカレー",light:"ひれかつカレー"},
+          small:{classic:"カレーライス",rich:"カレーライス",light:"カレーライス"} },
+  udon:{ big:{classic:"とん汁うどん",rich:"かつカレーうどん",light:"肉うどん"},
+         mid:{classic:"肉うどん",rich:"カレーうどん",light:"玉子とじうどん"},
+         small:{classic:"かけうどん",rich:"カレーうどん",light:"きつねうどん"} },
+};
+const why={big:"ペコペコなら、ボリューム満点で決まり。",mid:"ちょうどいい満足感で、午後もがんばれる。",small:"軽めでも、満足感はしっかり。",
+  classic:"迷ったら王道。何度食べても飽きない味です。",rich:"濃厚な味わいで、ごはんがどんどん進みます。",light:"やさしい味わいで、最後まで軽やか。"};
+let ans=[];const qc=document.getElementById("qcard");
+function renderQ(){
+  if(ans.length<Q.length){
+    const s=Q[ans.length];
+    qc.innerHTML=`<div class="fade"><div class="pbar"><i style="width:${(ans.length/Q.length)*100}%"></i></div><div class="qstep">QUESTION ${ans.length+1} / ${Q.length}</div><div class="qq">${s.q}</div><div class="qopts">${s.opts.map(o=>`<button class="qopt" data-v="${o[2]}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join("")}</div>${ans.length?`<button class="qback" id="qb">← ひとつ戻る</button>`:""}</div>`;
+    qc.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{ans.push(b.dataset.v);renderQ()});
+    const qb=document.getElementById("qb");if(qb)qb.onclick=()=>{ans.pop();renderQ()};
+  } else {
+    const it=find(PICK[ans[2]][ans[0]][ans[1]])||all[0];
+    qc.innerHTML=`<div class="fade"><div class="pbar"><i style="width:100%"></i></div><div class="qres"><div class="pic">${pic(it)}</div><div><div class="qstep">今日のあなたには…</div><h3>${it.name}</h3><div class="price">${yen(it.tax)}円<small>（税込）</small></div><p class="why">${why[ans[0]]}${why[ans[1]]}${it.desc?`「${it.desc}」`:""}</p><div class="btns"><a href="#shops" class="btn pri">近くのお店を探す <span class="arrow">→</span></a></div><button class="qback" id="qr">もう一度診断する</button></div></div></div>`;
+    document.getElementById("qr").onclick=()=>{ans=[];renderQ()};
+  }
+}
+renderQ();
+
+/* ---------- shops ---------- */
+const areas=["すべて",...new Set(CONFIG.shops.map(s=>s.area))];let area="すべて";
+const areasEl=document.getElementById("areas"),shopEl=document.getElementById("shopGrid"),qi=document.getElementById("q");
+areasEl.innerHTML=areas.length>2?areas.map(a=>`<button class="area" data-a="${a}">${a}</button>`).join(""):"";
+areasEl.onclick=e=>{const b=e.target.closest(".area");if(b){area=b.dataset.a;renderShops()}};
+qi.oninput=renderShops;
+function renderShops(){
+  [...areasEl.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.a===area));
+  const k=qi.value.trim();
+  const list=CONFIG.shops.filter(s=>(area==="すべて"||s.area===area)&&(!k||(s.name+s.addr).includes(k)));
+  shopEl.innerHTML=list.length?list.map(s=>{const o=isOpen(s.hours);return `<div class="shop fade"><div class="top"><h3>${s.name}</h3><span class="open ${o?"":"off"}">${o?"営業中":"準備中"}</span></div><dl><dt>住所</dt><dd>${s.addr}</dd><dt>営業</dt><dd>${s.hours}</dd><dt>電話</dt><dd>${s.tel}</dd></dl><div class="feats">${s.feats.map(f=>`<span>${f}</span>`).join("")}</div><div class="acts"><a class="call" href="tel:${s.tel.replace(/-/g,"")}">電話する</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.name+" "+s.addr)}" target="_blank" rel="noopener">道順を見る</a></div></div>`}).join(""):`<div class="empty">該当するお店が見つかりませんでした。</div>`;
+}
+renderShops();
+
+/* ---------- faq / news / sns ---------- */
+document.getElementById("faqList").innerHTML=CONFIG.faq.map(([q,a])=>`<details class="reveal"><summary>${q}</summary><div class="a">${a}</div></details>`).join("");
+document.getElementById("news").innerHTML=CONFIG.news.map(([d,c,t])=>`<a href="#"><time>${d}</time><span class="c">${c}</span><span>${t}</span></a>`).join("");
+document.getElementById("sns").innerHTML=Object.entries(CONFIG.sns).filter(([,u])=>u).map(([k,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${k}">${{line:"LINE",instagram:"IG",x:"X"}[k]}</a>`).join("");
+
+/* ---------- UI ---------- */
+const burger=document.getElementById("burger"),drawer=document.getElementById("drawer");
+burger.onclick=()=>drawer.classList.toggle("open");
+drawer.onclick=e=>{if(e.target.tagName==="A")drawer.classList.remove("open")};
+const mbar=document.getElementById("mbar");
+addEventListener("scroll",()=>mbar.classList.toggle("show",scrollY>400),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
