@@ -499,7 +499,7 @@ header{background:rgba(140,16,8,.94)}
    tax = 税込 / ex = 税抜 / img = img/フォルダの写真
    ========================================================= */
 const CONFIG = {
-  hours: { open:"11:00", lunchEnd:"16:30", close:"22:00" /* ←閉店時間は仮 */, closed:"" },
+  hours: { open:"11:00", lunchEnd:"16:30" }, // 閉店時間は下の shops の hours で判定します
   sns: { line:"", instagram:"", x:"" },
   donOptions: ["+キャベツ","+とん汁","+大とん汁","+小かけうどん"],
   menu: {
@@ -593,7 +593,8 @@ const CONFIG = {
       { name:"おこさまうどん", ex:309, tax:340, img:"kids-udon", desc:"小学生以下のお子様限定" },
     ],
   },
-  shops: [ // ★仮データ：実店舗に差し替えてください
+  // hours の書き方： "11:00〜22:00"（毎日同じ）／ "月〜木11:00〜20:30 金土日11:00〜20:45"（曜日別）
+  shops: [
     { name:"かつさと 大柳店", area:"静岡県", addr:"静岡県浜松市506-1", tel:"053-425-5800", hours:"月火水木11:00～20:30 金土日11:00〜20:45", feats:["カウンター席","タブレット注文"] },
   ],
   faq: [
@@ -611,9 +612,18 @@ const CONFIG = {
 /* ---------- open status ---------- */
 const toMin=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
-function isOpen(range){const [a,b]=(range||`${CONFIG.hours.open}〜${CONFIG.hours.close}`).split("〜").map(toMin);const n=nowMin();return n>=a&&n<b}
+const DAYS="月火水木金土日";
+const today=()=>DAYS[(new Date().getDay()+6)%7];
+/* "月〜木" → "月火水木" */
+const expandDays=d=>d.replace(/([月火水木金土日])[〜～~]([月火水木金土日])/g,(_,a,b)=>{let i=DAYS.indexOf(a),r=DAYS[i];while(DAYS[i]!==b){i=(i+1)%7;r+=DAYS[i]}return r});
+/* 営業時間の文字から、その曜日の [開店,閉店]（分）を取り出す */
+function rangesOf(str,day=today()){
+  return [...str.matchAll(/([月火水木金土日・、〜～~]*)\s*(\d{1,2}:\d{2})\s*[〜～~-]\s*(\d{1,2}:\d{2})/g)]
+    .filter(m=>!m[1]||expandDays(m[1]).includes(day)).map(m=>[toMin(m[2]),toMin(m[3])]);
+}
+function isOpen(str){const n=nowMin();return rangesOf(str).some(([a,b])=>n>=a&&n<b)}
 (function(){
-  const h=CONFIG.hours,open=isOpen(),n=nowMin();
+  const h=CONFIG.hours,open=CONFIG.shops.some(s=>isOpen(s.hours)),n=nowMin();
   let msg;
   if(open) msg = n<toMin(h.lunchEnd)?`ただいまランチタイム（〜${h.lunchEnd}）`:`ただいまディナータイム`;
   else msg = n<toMin(h.open)?`本日は ${h.open} から営業します`:`明日 ${h.open} からお待ちしています`;
